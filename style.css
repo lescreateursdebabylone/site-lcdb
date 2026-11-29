@@ -49,19 +49,16 @@ p{margin:0}
 
 /* bandeaux */
 .band{background:var(--band)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding-top:36px;padding-bottom:36px}
-.stat{display:flex;align-items:center;gap:16px;font-size:15px;line-height:1.4;color:var(--text)}
-.num{flex:0 0 auto;width:76px;height:76px;border-radius:50%;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:32px}
-.num.fill{background:var(--teal);color:#fff}.num.small{font-size:26px}
-.band.teal{background:var(--teal)}
-.band.teal h2{color:#fff}.band.teal .cta p{color:#fff}
+.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px}
+.fig-item{display:flex;flex-direction:column;gap:6px;padding:28px 24px;border-top:2px dashed var(--teal);border-bottom:2px dashed var(--teal);font-size:15px;line-height:1.4;color:var(--text)}
+.fig-item+.fig-item{border-left:1px solid var(--line)}
+.fig-num{font-family:'Abril Fatface',serif;font-size:clamp(36px,4vw,48px);line-height:1;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;padding-top:56px;padding-bottom:56px}
 .cta>div{flex:1 1 480px;display:flex;flex-direction:column;gap:8px}
 .cta p{color:var(--text)}
 
 /* vignettes boutiques */
-.shops-teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;padding-top:56px;position:relative}
-.shops-teaser::before{content:'';position:absolute;top:0;left:32px;right:32px;border-top:2px dashed var(--teal)}
+.shops-teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;padding-top:56px}
 .shops-teaser a{display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
 .shops-teaser img{width:100%;height:420px;object-fit:cover}
 .shops-teaser strong{font-family:'DM Serif Display',serif;font-weight:400;font-size:28px}
@@ -126,7 +123,10 @@ p{margin:0}
 
 /* mobile */
 @media (max-width:700px){
-  .shops-teaser::before{left:20px;right:20px}
+  .figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fig-item{padding:20px 14px}
+  .fig-item:nth-child(3){border-left:0}
+  .fig-item:nth-child(-n+2){border-bottom:0}
   .wrap{padding-left:20px;padding-right:20px}
   .brand{font-size:20px}.brand img{height:56px}
   .links{gap:6px 16px;font-size:14px}
